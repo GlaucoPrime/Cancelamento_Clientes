@@ -1,3 +1,4 @@
+streamlit
 voila
 pandas>=2.2.0
 numpy
