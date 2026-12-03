@@ -1,41 +1,121 @@
-# 📊 Análise de Cancelamento de Clientes
+# 📊 Análise de Cancelamento de Clientes | Python & Streamlit
 
-Projeto de análise de dados desenvolvido em Python com o objetivo de explorar informações relacionadas ao cancelamento de clientes (*Customer Churn*), identificar padrões e transformar dados em informações relevantes para a tomada de decisão.
+Projeto de análise exploratória de dados desenvolvido em Python, com o objetivo de identificar padrões associados ao cancelamento de clientes (*Customer Churn*) e investigar possíveis estratégias para reduzir a perda de assinantes.
 
-## 🌐 Demonstração
+A análise foi transformada em um dashboard interativo utilizando Streamlit, permitindo visualizar indicadores, explorar diferentes variáveis e simular cenários de retenção de clientes.
 
-**Acesse a aplicação online:** [ADICIONE AQUI O LINK DO SITE]
+## 🚀 Acesse o projeto
 
-## 🎯 Sobre o projeto
+**🌐 Aplicação interativa:** [Cancelamento de Clientes — Streamlit](https://cancelamentoclientes1.streamlit.app)
 
-A perda de clientes é um dos desafios enfrentados por empresas que trabalham com serviços e assinaturas. Entender os motivos que levam um cliente a cancelar um serviço pode ajudar organizações a desenvolver estratégias de retenção e melhorar a experiência dos consumidores.
+**💻 Código-fonte:** [GitHub — Cancelamento_Clientes](https://github.com/GlaucoPrime/Cancelamento_Clientes)
 
-Este projeto utiliza técnicas de análise e exploração de dados para investigar o comportamento dos clientes, identificar possíveis padrões de cancelamento e apresentar informações que auxiliem na compreensão do problema.
+Experimente o dashboard diretamente pelo navegador, sem precisar instalar Python ou configurar um ambiente local.
 
-A proposta é demonstrar como a programação e a análise de dados podem contribuir para a resolução de problemas reais de negócio.
+## 📌 Sobre o desafio
 
-## ✨ Objetivos
+O projeto parte de um cenário empresarial em que uma empresa com uma grande carteira de clientes percebeu que uma parcela significativa de seus consumidores havia cancelado os serviços.
 
-- Explorar e analisar uma base de dados de clientes.
-- Identificar padrões relacionados ao cancelamento de serviços.
-- Aplicar técnicas de manipulação e análise de dados.
-- Utilizar recursos de visualização para facilitar a interpretação dos resultados.
-- Explorar ferramentas de Machine Learning no contexto da análise de dados.
+O desafio consiste em investigar os dados disponíveis para compreender quais características e comportamentos estão associados aos cancelamentos, identificando oportunidades de melhoria nos processos de atendimento, cobrança e contratação.
+
+A proposta foi utilizar Python para explorar a base de dados, interpretar os resultados e transformar as descobertas em uma ferramenta visual e interativa.
+
+## 📂 Base de dados
+
+A análise utiliza uma base com **50.000 registros de clientes**, contendo informações relacionadas ao perfil, utilização dos serviços e histórico de relacionamento com a empresa.
+
+Entre as variáveis analisadas estão:
+
+- Idade e sexo;
+- Tempo como cliente;
+- Frequência de utilização;
+- Quantidade de ligações para o call center;
+- Dias de atraso nos pagamentos;
+- Tipo de assinatura;
+- Duração do contrato;
+- Total gasto;
+- Meses desde a última interação;
+- Situação do cancelamento.
+
+Durante o tratamento dos dados, foram removidos identificadores sem relevância para a análise e registros com valores ausentes, resultando em 49.996 registros utilizados na exploração.
+
+## 🔎 Principais resultados
+
+Na análise inicial, foram identificados os seguintes indicadores:
+
+| Indicador | Resultado |
+|---|---:|
+| Registros analisados | 49.996 |
+| Clientes que cancelaram | 28.393 |
+| Clientes que não cancelaram | 21.603 |
+| Taxa de cancelamento | 56,79% |
+| Taxa de permanência | 43,21% |
+
+### Fatores associados ao cancelamento
+
+A exploração dos dados destacou três situações importantes:
+
+**1. Ligações para o call center**
+
+Clientes que realizaram mais de quatro ligações apresentaram uma associação relevante com o cancelamento.
+
+Possível ação: estabelecer alertas para acompanhamento de clientes que entram em contato repetidamente com o suporte.
+
+**2. Duração do contrato**
+
+Os contratos mensais apresentaram uma associação relevante com o cancelamento.
+
+Possível ação: investigar estratégias de incentivo à contratação de planos trimestrais e anuais.
+
+**3. Atrasos nos pagamentos**
+
+Clientes com mais de 20 dias de atraso apresentaram uma associação relevante com o cancelamento.
+
+Possível ação: desenvolver alertas preventivos para a equipe de cobrança e acompanhamento antecipado dos clientes inadimplentes.
+
+Essas observações representam padrões encontrados na base analisada e não comprovam, isoladamente, uma relação de causa e efeito.
+
+## 🧪 Simulação de cenários
+
+Após identificar os fatores associados ao cancelamento, foi realizada uma simulação aplicando três filtros à base original:
+
+- Clientes com até quatro ligações para o call center;
+- Clientes com até 20 dias de atraso;
+- Exclusão dos contratos mensais.
+
+Com a aplicação conjunta desses critérios, a proporção de clientes sem cancelamento entre os registros restantes chegou a aproximadamente **81,65%**.
+
+A simulação permite observar como a composição da base muda quando determinados critérios são aplicados.
+
+É importante destacar que esse resultado não representa uma previsão de retenção nem comprova que as medidas propostas evitariam os cancelamentos na prática.
+
+## 🖥️ Dashboard interativo
+
+A análise foi transformada em uma aplicação web utilizando Streamlit, dividida em três áreas principais:
+
+### 📌 Visão geral
+Apresenta os principais indicadores da base, a quantidade de clientes que cancelaram e a distribuição entre clientes ativos e cancelados.
+
+### 🔎 Exploração dos dados
+Permite selecionar diferentes variáveis e visualizar gráficos comparativos, facilitando a investigação dos padrões associados ao cancelamento.
+
+### 🧪 Simulação de melhorias
+Disponibiliza filtros interativos para aplicar os critérios identificados na análise original e comparar os resultados com a base completa.
+
+A aplicação também conta com alternância entre modo claro e modo noturno.
+
+**[🚀 Acesse o dashboard e explore os resultados](https://cancelamentoclientes1.streamlit.app)**
 
 ## 🛠️ Tecnologias utilizadas
 
-| Tecnologia | Aplicação |
+| Tecnologia | Utilização |
 |---|---|
-| Python 3.12 | Linguagem principal |
-| Pandas | Manipulação e análise de dados |
-| NumPy | Operações numéricas |
-| Scikit-learn | Recursos de Machine Learning |
-| Plotly | Visualização interativa |
-| Matplotlib | Construção de gráficos |
-| Seaborn | Visualização estatística |
-| Streamlit | Interface web interativa |
+| Python | Desenvolvimento da análise e aplicação |
+| Pandas | Manipulação, limpeza e exploração dos dados |
+| Plotly Express | Construção de gráficos interativos |
+| Streamlit | Desenvolvimento do dashboard web |
 
-## 🚀 Como executar o projeto
+## ⚙️ Como executar localmente
 
 ### 1. Clone o repositório
 
@@ -43,7 +123,7 @@ A proposta é demonstrar como a programação e a análise de dados podem contri
 git clone https://github.com/GlaucoPrime/Cancelamento_Clientes.git
 ```
 
-### 2. Acesse a pasta
+### 2. Entre na pasta do projeto
 
 ```bash
 cd Cancelamento_Clientes
@@ -75,53 +155,59 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 6. Execute a aplicação
+### 6. Execute o dashboard
 
 ```bash
 streamlit run app.py
 ```
 
-Após iniciar, acesse:
+A aplicação estará disponível em:
 
 ```text
 http://localhost:8501
 ```
+
+**Importante:** para executar localmente, mantenha o arquivo `cancelamentos_sample.csv` no diretório raiz do projeto ou dentro da pasta `Python Insights`, conforme a estrutura de carregamento configurada no código.
 
 ## 📁 Estrutura do projeto
 
 ```text
 Cancelamento_Clientes/
 │
-├── Python Insights/     # Arquivos de análise
+├── Python Insights/
+│   ├── inicial.ipynb
+│   └── cancelamentos_sample.csv
 │
-├── app.py               # Entrada da aplicação Streamlit
-├── requirements.txt     # Dependências
-├── Dockerfile           # Configuração de container
-├── .python-version      # Versão do Python
-└── README.md            # Documentação
+├── app.py
+├── requirements.txt
+├── Dockerfile
+├── .python-version
+└── README.md
 ```
 
-## 📈 Aplicação prática
+*A estrutura acima representa a organização esperada da aplicação. Os nomes dos arquivos devem corresponder aos existentes no repositório.*
 
-A análise de cancelamento de clientes pode contribuir para:
+## 🎯 Aprendizados e objetivos técnicos
 
-- Compreender o comportamento dos consumidores.
-- Identificar características associadas à perda de clientes.
-- Apoiar estratégias de retenção.
-- Auxiliar na tomada de decisões orientadas por dados.
+Com este projeto, foram explorados conhecimentos relacionados a:
 
-## 🔗 Links
-
-- **Repositório:** https://github.com/GlaucoPrime/Cancelamento_Clientes
-- **Aplicação online:** [ADICIONE AQUI O LINK DO SITE]
-- **LinkedIn:** https://linkedin.com/in/glauco-telino
+- Importação, limpeza e tratamento de dados;
+- Análise exploratória de dados (EDA);
+- Identificação e interpretação de padrões;
+- Construção de gráficos para análise comparativa;
+- Manipulação de DataFrames com Pandas;
+- Desenvolvimento de dashboards interativos com Streamlit;
+- Simulação de cenários utilizando filtros sobre uma base de dados.
 
 ## 👨‍💻 Desenvolvedor
 
 **Glauco Vinícius Barbosa Telino**
 
-Estudante de Análise e Desenvolvimento de Sistemas no IFPE, interessado em desenvolvimento de software, análise de dados e soluções tecnológicas para problemas reais.
+Estudante de Análise e Desenvolvimento de Sistemas no IFPE Campus Recife, interessado em desenvolvimento de software, análise de dados e construção de soluções tecnológicas.
+
+- [LinkedIn](https://linkedin.com/in/glauco-telino)
+- [GitHub](https://github.com/GlaucoPrime)
 
 ---
 
-*Projeto desenvolvido com Python, explorando análise de dados e visualização de informações.*
+*Projeto desenvolvido com Python, Pandas, Plotly e Streamlit.*
